@@ -479,7 +479,7 @@ html.still .reveal{opacity:1;transform:none}
       </div>
       <figure class="meet reveal">
         <span class="meet-tag mono">Meet Jed</span>
-        <video src="https://jedleabres.github.io/asianjed.mp4#t=0.5" controls playsinline preload="metadata"></video>
+        <video src="https://jedleabres.github.io/asianjed.mp4#t=0.5" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video>
         <figcaption><b>AI Me Explains</b><span>An AI version of me walking through how I make UGC ads in Google Flow with Veo 3, from a starting image to finished clips.</span></figcaption>
       </figure>
     </div>
@@ -779,7 +779,7 @@ function card(ad) {
   const vid = safe(ad.video), link = safe(ad.link); let m;
   if (vid) {
     m = el('div', 'thumb vid paused'); const v = document.createElement('video');
-    v.playsInline = true; v.preload = 'metadata'; v.src = safe(ad.poster) ? vid : vid + '#t=0.1'; /* no poster: show the first frame instead of a black box */
+    v.playsInline = true; v.preload = 'metadata'; v.setAttribute('controlslist', 'nodownload noplaybackrate'); v.disablePictureInPicture = true; v.draggable = false; v.src = safe(ad.poster) ? vid : vid + '#t=0.1'; /* no poster: show the first frame instead of a black box */
     if (safe(ad.poster)) v.poster = ad.poster; m.appendChild(v);
     m.appendChild(el('span', 'play')); m.appendChild(vctl(v, m)); hoverPreview(c, v);
     if (ad.featured) { c.classList.add('featured'); m.appendChild(el('span', 'badge', ad.badge || 'Meet Jed')); }
@@ -1046,6 +1046,9 @@ cb.onclick = () => {
   const done = () => { cb.textContent = 'Copied'; setTimeout(() => cb.textContent = 'Copy email', 1800); };
   try { navigator.clipboard.writeText(t).then(done, () => cb.textContent = 'Copy failed'); } catch (e) { cb.textContent = 'Copy failed'; }
 };
+/* Make the videos harder to save: no right-click menu, no dragging the file out, no download button */
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('video, .thumb.vid, .meet')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('video, .thumb.vid')) e.preventDefault(); });
 </script>
 </body>
 </html>
